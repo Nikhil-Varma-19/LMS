@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+    environment {
+        DEPLOY_ENV = "qa"
+    }
+    stages {
+        stage("Checkout") {
+            steps {
+                echo "================ Start Deployment ====================="
+                script {
+                    bat 'git --version'
+                    bat 'echo DEPLOY_ENV is: %DEPLOY_ENV%'
+                }
+            }
+        }
+        
+        stage("Deploy") {
+            steps {
+                script {
+                    bat """
+                    echo DEPLOY_ENV=%DEPLOY_ENV%
+                    docker-compose -f docker-compose.yml -p server up -d
+                    """
+                }
+                echo "================ End Deployment ====================="
+            }
+        }
+    }
+}

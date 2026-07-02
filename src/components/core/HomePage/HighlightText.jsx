@@ -1,0 +1,7 @@
+import React from 'react'
+
+export default function HighlightText({text}) {
+	return (
+		<span className="bg-gradient-to-b from-[#1FA2FF] via-[#1f0091] to-[#ac5110] text-transparent bg-clip-text font-bold"> {text} </span>
+	)
+}

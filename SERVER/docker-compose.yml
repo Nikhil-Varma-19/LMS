@@ -1,0 +1,53 @@
+services:
+  web-backend:
+    build: .
+    container_name: lms_backend_container_${DEPLOY_ENV}
+    image: lms_backend_image_${DEPLOY_ENV}
+    restart: always
+    depends_on:
+      - db
+    env_file:
+      - C:\docker-volume\LMS\env\.env
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=7168
+    ports:
+      - "2000:4000"
+    networks:
+      - node-network
+  
+  db:
+   image: mongo
+   container_name: mongo-db
+   restart: always
+   env_file:
+    - C:\docker-volume\LMS\LMS_DB\.env.db
+   ports:
+      - "2717:27017" 
+   volumes:
+    - mongo-data:/data/db
+   networks:
+      - node-network
+
+
+# Name Voloume and store on the var/lib/...
+# volumes:
+#   mongo-data:
+#     name: mongo-data  # <--- explicitly sets the name
+    
+ # Bind volume
+volumes:
+  mongo-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: C:\\docker-volume\\LMS\\lms_backend   
+
+
+networks:
+  node-network:
+    driver: bridge
+
+    
+
+      
